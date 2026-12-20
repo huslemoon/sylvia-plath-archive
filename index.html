@@ -32,14 +32,14 @@ a{color:var(--gold)}button{font:inherit;cursor:pointer}
 .rule{width:min(420px,70vw);height:1px;margin:1.4rem auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .lead{max-width:680px;margin:1rem auto;color:#e8dcc4;font-size:1.12rem}
 /* creative start: wide landscape glass panel with bell jar + rose */
-.start-glass{position:relative;width:min(880px,94vw);margin:1.8rem auto 0;border:1px solid rgba(255,240,214,.6);border-radius:34px;color:var(--paper);display:flex;align-items:center;justify-content:center;padding:1.6rem 3rem;text-align:center;overflow:hidden;background:linear-gradient(120deg,rgba(255,250,238,.26),rgba(244,236,220,.09) 38%,rgba(176,81,106,.22) 72%,rgba(18,13,11,.42));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -26px 44px -30px rgba(0,0,0,.85),0 34px 80px -28px rgba(0,0,0,.95),0 0 44px -12px rgba(176,81,106,.55);transition:transform .45s cubic-bezier(.2,1.3,.35,1),border-color .35s,box-shadow .45s;animation:pulseGlow 3.4s ease-in-out infinite}
+.start-glass{position:relative;width:min(340px,80vw);margin:1.8rem auto 0;border:1px solid rgba(255,240,214,.6);border-radius:34px;color:var(--paper);display:flex;align-items:center;justify-content:center;padding:.9rem 1.6rem;text-align:center;overflow:hidden;background:linear-gradient(120deg,rgba(255,250,238,.26),rgba(244,236,220,.09) 38%,rgba(176,81,106,.22) 72%,rgba(18,13,11,.42));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -26px 44px -30px rgba(0,0,0,.85),0 34px 80px -28px rgba(0,0,0,.95),0 0 44px -12px rgba(176,81,106,.55);transition:transform .45s cubic-bezier(.2,1.3,.35,1),border-color .35s,box-shadow .45s;animation:pulseGlow 3.4s ease-in-out infinite}
 @keyframes pulseGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -26px 44px -30px rgba(0,0,0,.85),0 34px 80px -28px rgba(0,0,0,.95),0 0 34px -14px rgba(176,81,106,.45)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -26px 44px -28px rgba(122,46,63,.7),0 38px 90px -26px rgba(0,0,0,.95),0 0 58px -10px rgba(176,81,106,.75)}}
 .start-glass::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,248,230,.38) 48%,rgba(255,255,255,.08) 55%,transparent 70%);transform:translateX(135%);transition:transform .9s ease;pointer-events:none}
 .start-glass::after{content:'';position:absolute;inset-inline:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,244,220,.9),transparent);pointer-events:none}
 .start-glass:hover{transform:translateY(-5px) scale(1.012);border-color:rgba(255,232,198,.95)}
 .start-glass:hover::before{transform:translateX(-135%)}
 .start-glass:active{transform:translateY(-1px) scale(.992)}
-.start-glass .start-word{font-size:clamp(3rem,7vw,4.6rem);letter-spacing:.06em;font-weight:700;line-height:1.25;text-shadow:0 10px 30px rgba(0,0,0,.8)}
+.start-glass .start-word{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:.06em;font-weight:700;line-height:1.25;text-shadow:0 10px 30px rgba(0,0,0,.8)}
 @keyframes fall{0%{transform:translateY(-70px) rotate(0);opacity:0}18%{opacity:.9}100%{transform:translateY(150px) rotate(300deg);opacity:0}}
 /* ---------- showcase: full-screen landscape image + title + menus on same page ---------- */
 #showcase{position:relative;min-height:100svh;overflow:hidden}
@@ -118,7 +118,7 @@ a{color:var(--gold)}button{font:inherit;cursor:pointer}
 ol.refs{color:#e6d9bd;text-align:left;line-height:2;font-family:'Playfair Display',serif}
 .ext{white-space:nowrap}
 footer.site{border-top:1px solid rgba(194,161,92,.4);margin-top:3rem;padding:2.4rem 1rem 3rem;text-align:center;color:#cdbb96}
-footer.site .credit{font-size:.88rem;color:#a89372}
+footer.site .credit{font-size:.72rem;color:#a89372}
 footer.site a{text-decoration:none;border-bottom:1px dotted var(--gold)}
 /* ---------- luxury glassmorphism: every clickable element ---------- */
 :root{--glass-hi:rgba(255,250,238,.28);--glass-mid:rgba(244,236,220,.10);--glass-rose:rgba(176,81,106,.16);--glass-edge:rgba(255,240,214,.42);--glass-gold:rgba(194,161,92,.55)}
@@ -192,7 +192,7 @@ footer.site a:active{transform:none}
 </section>
 
 <section id="showcase" hidden>
-  <div class="show-bg" style="background-image:url('images/001.svg')"></div>
+  <div class="show-bg" style="background-image:url('images/146.svg');background-position:center 30%"></div>
   <div class="show-inner">
     <div class="show-head">
       <p class="en-title">THE SYLVIA PLATH ARCHIVE</p>
@@ -230,6 +230,7 @@ footer.site a:active{transform:none}
   <h3>الدراسات والمراجع</h3><p>مراجع كاملة لمراعاة الحقوق</p></button><button class="menu-card" data-menu="14" style="--d:840ms">
   <span class="menu-num">15</span><span class="menu-en">VISUAL ARCHIVE</span>
   <h3>الأرشيف البصري</h3><p>المراحل العشر: صورتها وصورة المكان</p></button></div>
+    <p dir="ltr" style="text-align:center;font-size:.72rem;color:#cdbb96;margin:1rem 0 0">Programmed by Njm <a href="https://www.instagram.com/huslemoon" target="_blank" rel="noopener">@huslemoon</a> &nbsp;·&nbsp; Archive compiled by Rose <a href="https://www.instagram.com/vaguespirit" target="_blank" rel="noopener">@vaguespirit</a></p>
   </div>
 </section>
 
@@ -440,7 +441,7 @@ footer.site a:active{transform:none}
         <figcaption><h4>طبعات أولى من أعمالها</h4><p>التواريخ: The Colossus عام 1960، وThe Bell Jar عام 1963، وAriel عام 1965. المكان: لندن، ومنها 23 Fitzroy Road حيث أتمّت قصائدها الأخيرة. مجموعة طبعات أولى يظهر فيها Ariel وThe Colossus بين كتبها.</p><p class="src" dir="ltr">Source: Bonhams، مزاد 26773، القطعة 142</p></figcaption></figure></div></article></div>
   <div class="panel-foot"><button class="back-btn" data-back>← عودة إلى عرض الأرشيف</button></div></section>
 
-<footer class="site">
+<footer class="site" id="siteFooter" hidden>
   <p class="credit" dir="ltr">Programmed by Njm <a href="https://www.instagram.com/huslemoon" target="_blank" rel="noopener">@huslemoon</a></p>
   <p class="credit" dir="ltr">Archive compiled by Rose <a href="https://www.instagram.com/vaguespirit" target="_blank" rel="noopener">@vaguespirit</a></p>
 </footer>
@@ -460,7 +461,7 @@ footer.site a:active{transform:none}
 const gate=document.getElementById('gate'),showcase=document.getElementById('showcase');
 document.getElementById('startBtn').addEventListener('click',()=>{
   startMusic();
-  gate.hidden=true; showcase.hidden=false; scrollTo(0,0);
+  gate.hidden=true; showcase.hidden=false; document.getElementById('siteFooter').hidden=false; scrollTo(0,0);
 });
 function openMenu(i){
   showcase.hidden=true;
