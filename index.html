@@ -478,38 +478,25 @@ document.getElementById('search').addEventListener('input',e=>{
   const q=e.target.value.trim();
   document.querySelectorAll('.menu-card').forEach(c=>{c.hidden=!!q&&!c.textContent.includes(q)});
 });
-/* Symphony: starts on Start, plays always, no toggle anywhere. */
-let AC=null,master=null,step=0;
-const NOTE=n=>440*Math.pow(2,(n-69)/12);
-const CHORDS=[[57,60,64],[53,57,60],[48,52,55],[52,56,59]];
-const MELODY=[76,null,72,71,69,null,72,null,74,null,72,69,68,null,64,null,
-              76,null,79,76,74,72,null,71,72,null,68,71,76,null,null,null];
-function ensureCtx(){ if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)();
-  master=AC.createGain(); master.gain.value=.9;
-  const comp=AC.createDynamicsCompressor(); master.connect(comp); comp.connect(AC.destination);}
+/* Site audio: Najm's uploaded track, starts on Start tap, loops forever, no toggle. */
+let AC=null,musicStarted=false;
+function ensureCtx(){ if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); }
   if(AC.state==='suspended')AC.resume(); }
-function piano(midi,when,vel,dur){ vel=vel||.32; dur=dur||2.6; const t=when,f=NOTE(midi);
-  [[1,1],[2,.42],[3,.16],[4,.06]].forEach(function(p){ const o=AC.createOscillator(),g=AC.createGain();
-    o.type='sine';o.frequency.value=f*p[0];
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*p[1],t+.012);
-    g.gain.exponentialRampToValueAtTime(.0001,t+dur/(1+p[0]*.55));
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1); }); }
-function strings(midis,when,dur){ midis.forEach(m=>{ [-4,4].forEach(det=>{
-  const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();
-  o.type='sawtooth';o.frequency.value=NOTE(m+12);o.detune.value=det;
-  fl.type='lowpass';fl.frequency.value=900;
-  g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(.028,when+1.4);
-  g.gain.setValueAtTime(.028,when+dur-1.2);g.gain.linearRampToValueAtTime(0,when+dur);
-  o.connect(fl);fl.connect(g);g.connect(master);o.start(when);o.stop(when+dur+.1); }); }); }
-function scheduleBar(){ const bar=step%4,t=AC.currentTime+.06,beat=1.15;
-  strings(CHORDS[bar],t,beat*8);
-  CHORDS[bar].forEach((m,i)=>piano(m,t+i*beat*2,.16,3.4));
-  for(let i=0;i<8;i++){ const m=MELODY[bar*8+i]; if(m)piano(m,t+i*beat,.30,2.8); }
-  step++; setTimeout(scheduleBar,beat*8*1000); }
-let musicStarted=false;
-function startMusic(){ if(musicStarted)return; musicStarted=true; ensureCtx(); scheduleBar(); }
+async function startMusic(){ if(musicStarted)return; musicStarted=true; ensureCtx();
+  try{
+    const names=Array.from({length:20},(_,i)=>'audio/'+String(i).padStart(3,'0')+'.txt');
+    const parts=await Promise.all(names.map(async n=>{ const r=await fetch(n); return (await r.text()).trim(); }));
+    const bin=atob(parts.join('')); const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const audio=new Audio(URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'})));
+    audio.loop=true; audio.preload='auto'; await audio.play();
+  }catch(e){ musicStarted=false; }
+}
 function clickSound(){ if(!AC)return; const t=AC.currentTime;
-  piano(88+Math.floor(Math.random()*5),t,.10,.7); piano(76,t+.015,.05,.9); }
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine'; o.frequency.value=1180;
+  g.gain.setValueAtTime(.06,t); g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+.2); }
 document.addEventListener('click',e=>{
   if(e.target.closest('button,a,.g-card,.photo-card,.person,summary')) clickSound(); },true);
 
