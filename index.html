@@ -172,6 +172,143 @@ footer.site a:active{transform:none}
 @media(max-width:640px){.lb-btn{width:48px;height:48px;font-size:1.4rem}.lb-prev{inset-inline-start:.5rem}.lb-next{inset-inline-end:.5rem}}
 @media(prefers-reduced-motion:reduce){.menu-card::before,.back-btn::before{transition:none}.menu-card:hover,.back-btn:hover,.g-card:hover{transform:none}}
 
+
+/* ===== responsive pass 2027-01-01: phone / iPad / laptop / TV ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:clamp(1.02rem,.55vw + .92rem,1.18rem);overflow-x:hidden}
+img,video{max-width:100%}
+p,li,figcaption,summary,h2,h3,h4{overflow-wrap:break-word}
+.gate-inner,.show-inner,.page{box-sizing:border-box}
+.gate-inner{width:min(1200px,100%);padding-inline:clamp(1rem,4vw,3rem)}
+.show-inner{width:min(1680px,100%);padding-inline:clamp(1rem,3vw,3rem)}
+.page{width:min(1680px,100%);padding-inline:clamp(1rem,3.5vw,3rem)}
+.lead{font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.95}
+.gate-inner h1{font-size:clamp(2.7rem,9vw,8.5rem)}
+.gate-inner h2{font-size:clamp(1.6rem,4.5vw,3rem)}
+.kicker{letter-spacing:.22em;line-height:1.8}
+.start-glass{min-height:56px;min-width:min(320px,80vw)}
+#search{min-height:52px;font-size:1rem;width:min(560px,100%)}
+.menu-grid{gap:clamp(.65rem,1.2vw,1.15rem)}
+.menu-card{min-height:44px;padding:clamp(.85rem,1.4vw,1.2rem);text-align:start}
+.menu-card h3{font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.5}
+.menu-card p{font-size:clamp(.86rem,1vw,.95rem);line-height:1.75}
+.menu-en{letter-spacing:.16em;line-height:1.7;overflow-wrap:anywhere}
+.page-head{flex-wrap:wrap}
+.page-head h2{font-size:clamp(2rem,5vw,3.8rem)}
+.back-btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center}
+.gallery{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:clamp(.8rem,1.6vw,1.25rem)}
+.g-card{height:auto;aspect-ratio:4/3}
+.g-card img,.person-photo img{width:100%;height:100%;object-fit:cover}
+.g-card figcaption{padding:2.4rem 1rem .85rem}
+.people-grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:clamp(.8rem,1.6vw,1.25rem)}
+.person-photo{height:auto;aspect-ratio:4/3}
+.photo-wrap{height:auto;aspect-ratio:16/10}
+.photo-wrap img{width:100%;height:100%;object-fit:contain}
+.stage{padding:clamp(1.1rem,3vw,2rem)}
+.stage-head{flex-wrap:wrap}
+.acc summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:clamp(1.08rem,1.6vw,1.25rem);line-height:1.7}
+.acc-body{line-height:1.95}
+.quote{padding:clamp(1.1rem,3vw,1.8rem)}
+.q-en{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.75}
+.row{flex-wrap:wrap}
+.ext{white-space:normal;min-height:44px;display:inline-flex;align-items:center;padding:.45rem 1rem;line-height:1.6}
+ol.refs{overflow-wrap:anywhere;line-height:2.1}
+.lb-figure{max-width:min(1500px,96vw)}
+.lb-btn{width:54px;height:54px}
+/* laptops */
+@media(min-width:1280px){
+ .menu-grid{grid-template-columns:repeat(5,1fr)}
+ .page-body{columns:2;column-gap:3rem}
+}
+/* iPad landscape + small laptops */
+@media(min-width:1024px) and (max-width:1279px){
+ .menu-grid{grid-template-columns:repeat(3,1fr)}
+ .page-body{columns:1;max-width:78ch;margin-inline:auto}
+ .gallery{grid-template-columns:repeat(3,1fr)}
+ .show-head h2{font-size:clamp(3rem,6vw,4.6rem)}
+}
+/* iPad portrait */
+@media(min-width:768px) and (max-width:1023px){
+ .menu-grid{grid-template-columns:repeat(3,1fr)}
+ .page-body{columns:1;max-width:72ch;margin-inline:auto}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .people-grid{grid-template-columns:repeat(2,1fr)}
+ .photo-grid{grid-template-columns:1fr 1fr}
+ .show-inner{padding-top:3.5vh}
+ .gate-inner h1{font-size:clamp(3.4rem,9vw,5.6rem)}
+}
+/* large phones / small tablets */
+@media(min-width:600px) and (max-width:767px){
+ .menu-grid{grid-template-columns:repeat(3,1fr)}
+ .menu-card p{display:none}
+ .page-body{columns:1}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .photo-grid{grid-template-columns:1fr}
+}
+/* phones portrait */
+@media(max-width:599px){
+ body{line-height:1.85}
+ .menu-grid{grid-template-columns:repeat(2,1fr);gap:.65rem;padding-top:2vh}
+ .menu-card{padding:.85rem .8rem;border-radius:15px}
+ .menu-card p{font-size:.84rem;line-height:1.65}
+ .menu-num{font-size:1.25rem}
+ .show-head h2{font-size:clamp(2.3rem,11vw,3.2rem)}
+ .show-head .en-title{letter-spacing:.28em;font-size:.92rem;line-height:1.9}
+ .show-head p{font-size:.98rem;line-height:1.85}
+ .gate-inner{padding-top:2.5rem;padding-bottom:2.5rem}
+ .gate-inner h1{letter-spacing:.07em}
+ .kicker{font-size:.72rem;letter-spacing:.16em}
+ .page{padding-top:1.6rem;border-radius:0}
+ .page-head{align-items:flex-start}
+ .page-body{columns:1}
+ .gallery{grid-template-columns:1fr}
+ .g-card{aspect-ratio:16/11}
+ .people-grid{grid-template-columns:1fr}
+ .photo-grid{grid-template-columns:1fr;gap:1rem}
+ .stage{border-radius:18px}
+ .stage-num{font-size:2.4rem}
+ .row{gap:.5rem}
+ .yr{min-width:0;font-size:1.35rem}
+ .acc summary{padding:.95rem 1.05rem}
+ .acc-body{padding-inline:1.05rem}
+ .lb-btn{width:50px;height:50px}
+ .lb-figure img{max-height:68svh}
+ .lb-cap h4{font-size:1.2rem}
+ footer.site{padding-inline:1rem}
+}
+/* very small phones */
+@media(max-width:380px){
+ .menu-grid{grid-template-columns:1fr 1fr;gap:.55rem}
+ .menu-card p{display:none}
+ .menu-card h3{font-size:1.05rem}
+ .gate-inner h1{font-size:2.45rem}
+}
+/* short landscape screens (phone landscape) */
+@media(max-height:500px) and (orientation:landscape){
+ .gate-inner{padding-top:1.2rem;padding-bottom:1.2rem}
+ .gate-inner h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+ .gate-inner h2{font-size:1.5rem}
+ .lead{display:none}
+ .show-head h2{font-size:2.4rem}
+ .menu-grid{grid-template-columns:repeat(5,1fr)}
+ .menu-card p{display:none}
+}
+/* large screens / TV */
+@media(min-width:1920px){
+ body{font-size:1.32rem}
+ .show-inner,.page{width:min(1820px,100%);padding-inline:3.5rem}
+ .menu-grid{grid-template-columns:repeat(5,1fr);gap:1.4rem}
+ .menu-card{padding:1.5rem 1.6rem;border-radius:22px}
+ .menu-card h3{font-size:1.55rem}
+ .menu-card p{font-size:1.05rem}
+ .gallery{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+ .people-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .page-body{columns:2;column-gap:3.6rem}
+ .gate-inner h1{font-size:9.5rem}
+ .show-head h2{font-size:6.2rem}
+ .lb-figure{max-width:min(1700px,94vw)}
+}
+
 </style>
 </head>
 <body>
